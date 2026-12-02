@@ -1,47 +1,62 @@
-SEIS 763 — Group 8: Research Reproducibility Materials
 Predicting Bank Return on Assets One Year Ahead
+SEIS 763 Machine Learning | Group 8
+Denny Hoang, Linkai Li, and Uchenna Obidiegwu
+University of St. Thomas
 
-Purpose
--------
-Shared technical starting point for teammates to inspect, reproduce, and improve
-our initial FDIC bank ROA experiments. This package does not determine the
-team's final research choices. The research write-up is shared separately.
+Project overview
+----------------
+We use each bank's fourth-quarter financial data to predict its return
+on assets (ROA) one year later. We compare 11 forecasting methods using
+FDIC BankFind Suite data from 2011 through 2024. The historical tests
+use 2019–2023 financials to predict 2020–2024 ROA.
 
-What's included
----------------
-main notebook.html   Executed notebook; open in a browser to inspect saved results
-main notebook.ipynb  Jupyter notebook for running the experiments yourself
-data/                14 original FDIC Q4 CSV files (2011–2024)
-utils/               Experiment, validation, and audit Python scripts
-utils/requirements.txt  Python dependencies
+The persistence baseline uses each bank's current ROA as its forecast
+for the next year. It had the lowest mean absolute error (MAE) at
+0.4520 ROA percentage points. Ridge was the best fitted model at
+0.4629 percentage points. These scores average the five yearly MAEs
+with equal weight.
 
-Quick review (no rerun needed)
-------------------------------
-Open "main notebook.html" in a browser. Review the experimental workflow,
-validation protocol, model comparisons, and saved results without training.
+Where to find the files
+-----------------------
+At the top of the repository:
+  project report.pdf    Final report with methods, results, and limitations
+  README.txt            Project overview and run instructions
 
-To rerun the research
----------------------
-1. Unzip the archive, and open a terminal in the extracted folder.
-2. Install dependencies:
-     python -m pip install -r utils/requirements.txt
-3. Launch Jupyter:
-     python -m jupyter notebook "main notebook.ipynb"
-4. In Jupyter, choose Run All.
+Inside the nested Group8_Reproducibility_Materials folder:
+  main notebook.ipynb   Jupyter notebook for reproducing the experiments
+  main notebook.html    Notebook export with saved results
+  data/                 14 original FDIC fourth-quarter CSV files
+  utils/                Python scripts, tests, and requirements.txt
 
-The notebook reads the 14 included CSV files and runs 11 comparison methods.
-It uses 2011–2023 predictors and next-year ROA targets through 2024.
-Full-sample Kernel PCA is computationally intensive and can take over an hour
-on a suitable machine. The notebook's outputs can be read in HTML first.
+View the results
+----------------
+Open "project report.pdf" for the findings. To see the saved notebook
+outputs, open "main notebook.html" in a browser.
 
-Optional command-line run (from the extracted folder):
-     python -m utils.full_rebuild_v17 --mode full --work-dir ../Group8_Independent_Full_Retrain
+Run the notebook
+----------------
+1. Open a terminal in the inner folder that contains "main notebook.ipynb",
+   data/, and utils/. In VS Code, right-click that folder and select
+   "Open in Integrated Terminal."
+2. Use Python 3.12 and install the dependencies:
 
-Notes
------
-- Use year-t financial variables to predict the same bank's year-(t+1) ROA.
-- Five chronological outer years (2019–2023), each with five historical inner
-  folds and a one-predictor-year gap; MAE is the primary performance metric.
-- Do not merge 2025 outcomes into this evaluation protocol.
-- Results apply to banks with consecutive-year matches; they are not causal.
-- Feel free to review the code and propose methods, corrections, or experiments.
+   python -m pip install -r utils/requirements.txt
+
+3. Open the notebook:
+
+   python -m jupyter notebook "main notebook.ipynb"
+
+4. In Jupyter, restart the kernel and run all cells from top to bottom.
+
+The full run can take several hours, mainly because of Kernel PCA.
+The notebook saves results and checkpoints in a sibling folder named
+Group8_Independent_Full_Retrain, next to the folder containing the notebook.
+
+Quick verification
+------------------
+From the same folder as the notebook, run:
+
+   python -m utils.full_rebuild_v17 --mode smoke
+
+This checks the source data, verifies the historical train and test splits,
+and runs numerical tests for Kernel PCA.
