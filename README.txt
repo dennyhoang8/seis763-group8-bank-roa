@@ -1,62 +1,55 @@
-Predicting Bank Return on Assets One Year Ahead
-SEIS 763 Machine Learning | Group 8
-Denny Hoang, Linkai Li, and Uchenna Obidiegwu
+# Predicting Bank Return on Assets One Year Ahead
+
+**SEIS 763 Machine Learning · Group 8**  
+Denny Hoang, Linkai Li, and Uchenna Obidiegwu  
 University of St. Thomas
 
-Project overview
-----------------
-We use each bank's fourth-quarter financial data to predict its return
-on assets (ROA) one year later. We compare 11 forecasting methods using
-FDIC BankFind Suite data from 2011 through 2024. The historical tests
-use 2019–2023 financials to predict 2020–2024 ROA.
+## Project overview
 
-The persistence baseline uses each bank's current ROA as its forecast
-for the next year. It had the lowest mean absolute error (MAE) at
-0.4520 ROA percentage points. Ridge was the best fitted model at
-0.4629 percentage points. These scores average the five yearly MAEs
-with equal weight.
+Can a model predict a bank’s next-year return on assets (ROA) more accurately than simply using the bank’s current ROA?
 
-Where to find the files
------------------------
-At the top of the repository:
-  project report.pdf    Final report with methods, results, and limitations
-  README.txt            Project overview and run instructions
+We compared 11 forecasting methods using 14 years of fourth-quarter financial data from FDIC BankFind Suite. We matched banks across consecutive years and used their 2019–2023 financials to forecast ROA for 2020–2024.
 
-Inside the nested Group8_Reproducibility_Materials folder:
-  main notebook.ipynb   Jupyter notebook for reproducing the experiments
-  main notebook.html    Notebook export with saved results
-  data/                 14 original FDIC fourth-quarter CSV files
-  utils/                Python scripts, tests, and requirements.txt
+## Results
 
-View the results
-----------------
-Open "project report.pdf" for the findings. To see the saved notebook
-outputs, open "main notebook.html" in a browser.
+| Method | Average MAE |
+|---|---:|
+| Persistence baseline | 0.4520 percentage points |
+| Ridge regression | 0.4629 percentage points |
 
-Run the notebook
-----------------
-1. Open a terminal in the inner folder that contains "main notebook.ipynb",
-   data/, and utils/. In VS Code, right-click that folder and select
-   "Open in Integrated Terminal."
-2. Use Python 3.12 and install the dependencies:
+Mean absolute error (MAE) measures how far the forecasts were from the actual ROA on average. The results weight each of the five test years equally.
 
-   python -m pip install -r utils/requirements.txt
+The persistence baseline, which carries each bank’s current ROA forward one year, had the lowest average error. Ridge was the best fitted model. Using six selected inputs gave Ridge nearly the same accuracy as using all 22.
 
-3. Open the notebook:
+## Repository contents
 
-   python -m jupyter notebook "main notebook.ipynb"
+| File or folder | Description |
+|---|---|
+| [`project report.pdf`](project%20report.pdf) | Final report with the methods, results, and limitations. |
+| `main notebook.ipynb` | Jupyter notebook for reproducing the experiments. |
+| `main notebook.html` | Notebook export with saved tables and figures. Open it in a browser to review the results. |
+| `data/` | The 14 original FDIC fourth-quarter CSV files, covering 2011–2024. |
+| `utils/` | Python scripts, tests, and dependencies. |
 
-4. In Jupyter, restart the kernel and run all cells from top to bottom.
+The report is at the top of the repository. Both notebook files, `data/`, and `utils/` are together in the inner `Group8_Reproducibility_Materials` folder.
 
-The full run can take several hours, mainly because of Kernel PCA.
-The notebook saves results and checkpoints in a sibling folder named
-Group8_Independent_Full_Retrain, next to the folder containing the notebook.
+## Run the notebook
 
-Quick verification
-------------------
+Use Python 3.12. Open a terminal in the inner folder containing `main notebook.ipynb`, `data/`, and `utils/`, then run:
+
+```bash
+python -m pip install -r utils/requirements.txt
+python -m jupyter notebook "main notebook.ipynb"
+```
+
+In Jupyter, restart the kernel and run all cells. The full run can take several hours because of Kernel PCA. Results and checkpoints are saved in `Group8_Independent_Full_Retrain`, next to the folder containing the notebook.
+
+## Quick verification
+
 From the same folder as the notebook, run:
 
-   python -m utils.full_rebuild_v17 --mode smoke
+```bash
+python -m utils.full_rebuild_v17 --mode smoke
+```
 
-This checks the source data, verifies the historical train and test splits,
-and runs numerical tests for Kernel PCA.
+This checks the source data, verifies the historical train and test splits, and runs numerical tests for Kernel PCA.
